@@ -7,9 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _util import require_pdf, resolve_output, safe_save  # noqa: E402
-
-import fitz  # noqa: E402
+from _util import check_output, open_pdf, require_pdf, resolve_output, safe_save  # noqa: E402
 
 
 def main():
@@ -24,11 +22,12 @@ def main():
     ap.add_argument("--producer")
     ap.add_argument("-o", "--out")
     ap.add_argument("--in-place", action="store_true")
+    ap.add_argument("--force", action="store_true", help="이미 있는 출력 파일을 덮어쓴다")
     args = ap.parse_args()
 
     require_pdf(args.pdf)
 
-    doc = fitz.open(args.pdf)
+    doc = open_pdf(args.pdf)
     if args.show:
         print(json.dumps(doc.metadata, ensure_ascii=False, indent=2))
         doc.close()
@@ -51,6 +50,7 @@ def main():
     doc.set_metadata(new_meta)
 
     out = resolve_output(args.pdf, args.out, args.in_place)
+    check_output(out, [args.pdf], in_place=args.in_place, force=args.force)
     safe_save(doc, args.pdf, out)
     doc.close()
 

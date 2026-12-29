@@ -18,3 +18,4 @@ argument-hint: <pdf1> <pdf2> [<pdf3>...] -o <out>
 
 - `<pdfs...>`: 병합할 PDF 두 개 이상 (인자 순서대로 결합)
 - `-o, --out <path>`: 출력 경로 (필수)
+- `--force`: 출력 파일이 이미 있어도 덮어쓰기 (선택)

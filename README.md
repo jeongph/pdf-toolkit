@@ -5,7 +5,7 @@
 
 PDF 페이지를 회전하거나 삭제하고, 문서를 합치거나 나눕니다. 기본적으로 원본은 그대로 둡니다.
 
-결과는 새 파일에 저장합니다. 원본을 덮어쓰려면 `--in-place` 옵션을 명시해야 합니다.
+결과는 새 파일에 저장합니다. 원본을 덮어쓰려면 `--in-place`(회전, 삭제, 메타데이터만 지원), 이미 있는 다른 출력 파일을 덮어쓰려면 `--force`를 명시해야 합니다.
 
 ## 설치
 
@@ -67,14 +67,24 @@ book.pdf를 1-100, 101-200으로 나눠줘
 | 원칙 | 구현 |
 |---|---|
 | 원본 보존이 기본 | 기본적으로 결과를 새 파일에 출력 |
-| 출력 경로 명시 | `-o`로 지정. 미지정 시 `<원본>.modified.pdf` 자동 생성 |
+| 출력 경로 명시 | `-o`로 지정. 미지정 시 원본 옆에 자동 생성: 회전, 삭제, 메타데이터는 `<원본>.modified.pdf`, 추출은 `.extracted.pdf`, 순서 변경은 `.reordered.pdf`, 분할은 `.partNN.pdf`. 병합은 `-o` 필수 |
 | 원본 덮어쓰기 조건 | `--in-place` 옵션이 있어야만 원본 덮어쓰기 |
+| 기존 파일 보호 | 출력 경로에 파일이 이미 있으면 거부. `--force`를 주면 덮어쓰기 |
+| 암호화 유지 | 암호화와 권한을 원본대로 둔다. 병합은 유지하지 못해 경고한다. 열 때 암호가 필요한 PDF는 거부 |
 | 검증 후 실행 | 페이지 인자, 순서 등을 사전 검증하고 잘못된 입력은 거부 |
 
 ## 의존성
 
 - Python 3.8+
 - [PyMuPDF](https://pymupdf.readthedocs.io/) (`pip install pymupdf`)
+
+Homebrew나 Linux 배포판의 Python에서 `externally-managed-environment` 오류가 나면 가상 환경에 설치하고, 그 셸에서 Claude Code를 실행합니다.
+
+```bash
+python3 -m venv ~/.venvs/pdf
+source ~/.venvs/pdf/bin/activate
+pip install pymupdf
+```
 
 ## 디렉토리 구조
 
