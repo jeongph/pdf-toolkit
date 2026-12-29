@@ -23,6 +23,7 @@ argument-hint: <pdf> <pages> <degrees> [-o <out>]
 - `<degrees>`: 회전 각도. 90, 180, 270, -90, -180, -270 중 하나
 - `-o, --out <path>`: 출력 경로 (선택)
 - `--in-place`: 원본 덮어쓰기 (선택, 명시 필요)
+- `--force`: 출력 파일이 이미 있어도 덮어쓰기 (선택)
 
 ## 동작
 

@@ -21,6 +21,7 @@ argument-hint: <pdf> <pages> [-o <out>]
 - `<pages>`: 삭제할 페이지 인자
 - `-o, --out <path>`: 출력 경로 (선택)
 - `--in-place`: 원본 덮어쓰기 (선택)
+- `--force`: 출력 파일이 이미 있어도 덮어쓰기 (선택)
 
 ## 안전 정책
 

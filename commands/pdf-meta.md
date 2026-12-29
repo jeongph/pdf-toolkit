@@ -27,3 +27,4 @@ PDF의 메타데이터(`title`, `author`, `subject`, `keywords`, `creator`, `pro
 - `--title`, `--author`, `--subject`, `--keywords`, `--creator`, `--producer`: 편집할 필드 (선택, 여러 개 동시 가능)
 - `-o, --out <path>`: 출력 경로 (선택)
 - `--in-place`: 원본 덮어쓰기 (선택)
+- `--force`: 출력 파일이 이미 있어도 덮어쓰기 (선택)

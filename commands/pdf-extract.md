@@ -20,3 +20,4 @@ argument-hint: <pdf> <pages> [-o <out>]
 - `<pdf>`: 입력 PDF
 - `<pages>`: 추출할 페이지 인자
 - `-o, --out <path>`: 출력 경로 (선택, 기본 `<원본>.extracted.pdf`)
+- `--force`: 출력 파일이 이미 있어도 덮어쓰기 (선택)

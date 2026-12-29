@@ -27,6 +27,7 @@ argument-hint: <pdf> <order|swap:a,b> [-o <out>]
   - `swap:5,7`: 5번과 7번만 교환
   - `3,1,2,4-end`: 새 순서 전체 명시 (모든 페이지 정확히 한 번)
 - `-o, --out <path>`: 출력 경로 (선택, 기본 `<원본>.reordered.pdf`)
+- `--force`: 출력 파일이 이미 있어도 덮어쓰기 (선택)
 
 ## 안전 정책
 
